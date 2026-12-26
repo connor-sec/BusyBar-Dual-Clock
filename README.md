@@ -4,19 +4,32 @@ A JavaScript app for [BUSY Bar](https://busy.bar) that shows your local time and
 
 ![Dual Clock showing local time in New York and UTC](screenshots/front-1@8x.png)
 
-![Dual Clock showing local time in Tokyo and UTC](screenshots/front-2@8x.png)
+![Dual Clock in 12-hour time](screenshots/front-2@8x.png)
+
+![Dual Clock showing local time in Tokyo and UTC](screenshots/front-3@8x.png)
 
 ## Features
 
-- Local time in white and UTC in green, both in 24-hour format.
+- Local time in white and UTC in green, in 24-hour or 12-hour format.
 - Local time is labeled with the time zone set on the BUSY Bar, such as EST or JST, and follows daylight saving time.
 - Each line has its own date, since UTC is often a day ahead or behind.
 - Each update lands just after the second changes.
 - Works without Wi-Fi.
 
-Zone names of four letters leave no room for the space in the date (`DEC25`), and longer names are cut to four letters.
+## Controls
 
-There are no settings. Short-press **Back** to quit.
+- **Start / Pause:** switch between 24-hour and 12-hour time. The choice is kept after you quit.
+- **Back:** quit.
+
+## Settings
+
+- **Time format:** 24-hour (default) or 12-hour. You can change it in **Setup** on the BUSY Bar or in the web interface. This setting and the Start / Pause button do the same thing, and whichever was changed last counts.
+
+## Good to know
+
+- In 12-hour time, `A` stands for AM and `P` for PM.
+- The date gives way when space is short: it loses its space in 12-hour time or with a four-letter zone name (`DEC25`), and shows only the day with both.
+- Zone names longer than four letters are cut to four.
 
 ## Install
 
@@ -47,6 +60,7 @@ npm run app:run       # starts it
 │   ├── main.js               the app
 │   └── appmeta/
 │       ├── manifest.json     id, name, version, API version
+│       ├── settings.json     the Time format setting
 │       ├── icon_front_8x8.png
 │       └── icon_back_11x11.png
 ├── screenshots/
@@ -57,7 +71,7 @@ npm run app:run       # starts it
 ## Release
 
 1. Raise `version` in `src/appmeta/manifest.json` and commit it.
-2. Push a tag with the same version, for example `1.1.1`.
+2. Push a tag with the same version, for example `1.2.1`.
 
 GitHub Actions builds the app and attaches the `.tgz` to a new release.
 
