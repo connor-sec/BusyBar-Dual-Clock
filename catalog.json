@@ -6,8 +6,5 @@
   "screenshots": [
     "screenshots/front-1.png",
     "screenshots/front-2.png"
-  ],
-  "controls": {
-    "back": "Press to quit the app."
-  }
+  ]
 }
