@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.2.0",
   "description": "Local time and UTC with dates on the BUSY Bar front display.",
-  "author": "Connor Haft",
+  "author": "connor-sec",
   "license": "MIT",
   "type": "module",
   "scripts": {

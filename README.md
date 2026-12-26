@@ -77,4 +77,4 @@ GitHub Actions builds the app and attaches the `.tgz` to a new release.
 
 ## License
 
-MIT. Copyright (c) 2026 Connor Haft. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 connor-sec. See [LICENSE](LICENSE).
