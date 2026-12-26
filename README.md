@@ -1,6 +1,6 @@
 # Dual Clock
 
-A JavaScript app for [BUSY Bar](https://busy.bar) that shows your local time and UTC on the front display, one line each, updating every second.
+A JavaScript app for [BUSY Bar](https://busy.bar) that shows your local time and UTC on the front display, one line each with the date, updating every second.
 
 ![Dual Clock showing local time in New York and UTC](screenshots/front-1@8x.png)
 
@@ -8,10 +8,13 @@ A JavaScript app for [BUSY Bar](https://busy.bar) that shows your local time and
 
 ## Features
 
-- Local time in white, UTC in green, both in 24-hour format.
-- Local time follows the time zone set on the BUSY Bar.
+- Local time in white and UTC in green, both in 24-hour format.
+- Local time is labeled with the time zone set on the BUSY Bar, such as EST or JST, and follows daylight saving time.
+- Each line has its own date, since UTC is often a day ahead or behind.
 - Each update lands just after the second changes.
 - Works without Wi-Fi.
+
+Zone names of four letters leave no room for the space in the date (`DEC25`), and longer names are cut to four letters.
 
 There are no settings. Short-press **Back** to quit.
 
@@ -54,7 +57,7 @@ npm run app:run       # starts it
 ## Release
 
 1. Raise `version` in `src/appmeta/manifest.json` and commit it.
-2. Push a tag with the same version, for example `1.0.1`.
+2. Push a tag with the same version, for example `1.1.1`.
 
 GitHub Actions builds the app and attaches the `.tgz` to a new release.
 
