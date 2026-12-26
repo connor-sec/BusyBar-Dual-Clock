@@ -1,4 +1,4 @@
-const APP_ID = "app.user.dualclock";
+import { id as APP_ID } from "./appmeta/manifest.json";
 
 function pad(n) {
   return n < 10 ? "0" + n : String(n);

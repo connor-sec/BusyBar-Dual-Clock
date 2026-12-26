@@ -1,0 +1,61 @@
+# Tag 1.0.0 → release with <id>-<version>.tgz attached, whether the tag is pushed or made by a release in the GitHub UI.
+# The tag must match the version in src/appmeta/manifest.json.
+
+name: Release
+
+on:
+  push:
+    tags: ["[0-9]*.[0-9]*.[0-9]*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci
+
+      - name: Read the manifest
+        id: manifest
+        run: |
+          version=$(jq -er .version src/appmeta/manifest.json)
+          id=$(jq -er .id src/appmeta/manifest.json)
+          name=$(jq -er .name src/appmeta/manifest.json)
+          api_version=$(jq -er .api_version src/appmeta/manifest.json)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME, manifest $version"
+            exit 1
+          fi
+          echo "archive=$id-$version.tgz" >> "$GITHUB_OUTPUT"
+          {
+            echo "## App details"
+            echo
+            echo "- Name: $name"
+            echo "- ID: $id"
+            echo "- Version: $version"
+            echo "- API version: $api_version"
+            echo
+            echo "To install, connect your BUSY Bar over USB, open http://10.0.4.20, go to **Apps** and add the .tgz file below."
+          } > "$RUNNER_TEMP/details.md"
+
+      - run: npm run build -- --tgz-name "{id}-{version}.tgz"
+
+      # A release made in the GitHub UI already exists here: attach the archive and keep its notes.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: dist/${{ steps.manifest.outputs.archive }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$ARCHIVE" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$ARCHIVE" \
+              --title "Dual Clock $GITHUB_REF_NAME" \
+              --notes-file "$RUNNER_TEMP/details.md"
+          fi

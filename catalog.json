@@ -1,0 +1,13 @@
+{
+  "category": "clocks",
+  "short_description": "Local time and UTC together, one line each, updated every second.",
+  "description": "Your local time and UTC on the front display, one line each.\n\n- **LOC** is your local time, in white. It follows the time zone set on your BUSY Bar.\n- **UTC** is Coordinated Universal Time, in green.\n- Both show hours, minutes and seconds in 24-hour format.\n- Works without Wi-Fi.\n\nThere are no settings. Press **Back** to quit.",
+  "changelog": "First release.",
+  "screenshots": [
+    "screenshots/front-1.png",
+    "screenshots/front-2.png"
+  ],
+  "controls": {
+    "back": "Press to quit the app."
+  }
+}
