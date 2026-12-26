@@ -49,7 +49,7 @@ If you rename the clone folder to `app.user.dualclock`, you can pack it from the
 
 ```sh
 tar -czf app.user.dualclock.tgz \
-  --exclude=.git --exclude=README.md --exclude=LICENSE --exclude=.gitignore \
+  --exclude=.git --exclude=.github --exclude=README.md --exclude=LICENSE --exclude=.gitignore \
   app.user.dualclock
 ```
 
@@ -69,10 +69,6 @@ Details: [JS apps](https://docs.busy.app/bar/dev/js-apps) and [Manage apps on BU
 - Long-press **Back** to force-quit.
 - Or click **Stop** in the web interface Apps tab.
 
-## Screenshot
-
-Add a photo or capture of the front display here, for example `screenshots/front.png`, once you have run the app on a BUSY Bar.
-
 ## License
 
-MIT. Copyright (c) 2026 Connor Haft. This is the suggested default for a public repository; change the license if you want something else.
+MIT. Copyright (c) 2026 Connor Haft.
