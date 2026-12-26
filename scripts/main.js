@@ -20,6 +20,7 @@ function main() {
   let stopped = false;
   let drawing = false;
   let shownFrame = "";
+  let rejectedStatus = 0;
   let timerId;
 
   async function updateDisplay() {
@@ -48,7 +49,7 @@ function main() {
             display: "front",
             text: localText,
             x: 2,
-            y: 1,
+            y: 0,
             font: "small",
             color: "#FFFFFFFF",
             width: 70,
@@ -60,7 +61,7 @@ function main() {
             display: "front",
             text: utcText,
             x: 2,
-            y: 8,
+            y: 7,
             font: "small",
             color: "#AAFF00FF",
             width: 70,
@@ -77,6 +78,11 @@ function main() {
 
       if (resp.ok) {
         shownFrame = next;
+        rejectedStatus = 0;
+      } else if (resp.status !== rejectedStatus) {
+        // Draws are refused during a BUSY session, for example. Log once per status, not every second.
+        rejectedStatus = resp.status;
+        console.log("draw rejected", resp.status);
       }
     } catch (e) {
       console.log("clock error", e);
@@ -93,7 +99,7 @@ function main() {
     stopped = true;
 
     if (timerId !== undefined) {
-      clearInterval(timerId);
+      clearTimeout(timerId);
     }
 
     // Removing the last listener closes the app after this handler returns.
@@ -106,8 +112,19 @@ function main() {
     }
   });
 
-  updateDisplay();
-  timerId = setInterval(updateDisplay, 1000);
+  // Schedule each tick just after the next second starts, so the display stays in step with the clock.
+  function tick() {
+    if (drawing) {
+      // The last draw is still running: check again shortly instead of skipping this second.
+      timerId = setTimeout(tick, 50);
+      return;
+    }
+
+    updateDisplay();
+    timerId = setTimeout(tick, 1000 - (Date.now() % 1000) + 20);
+  }
+
+  tick();
 }
 
 main();
