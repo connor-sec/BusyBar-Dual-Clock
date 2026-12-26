@@ -1,7 +1,7 @@
 {
   "name": "dual-clock",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local time and UTC with dates on the BUSY Bar front display.",
   "author": "Connor Haft",
   "license": "MIT",
