@@ -46,6 +46,9 @@ jobs:
 
       - run: npm run build -- --tgz-name "{id}-{version}.tgz"
 
+      - name: Check that the app is one script
+        run: test "$(tar -tzf dist/*.tgz | grep '/scripts/.')" = "$(jq -r .id src/appmeta/manifest.json)/scripts/main.js"
+
       # A release made in the GitHub UI already exists here: attach the archive and keep its notes.
       - name: Publish the release
         env:
