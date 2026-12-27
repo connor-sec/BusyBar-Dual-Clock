@@ -29,3 +29,6 @@ jobs:
       - run: npm test
 
       - run: npm run build
+
+      - name: Check that the app is one script
+        run: test "$(tar -tzf dist/*.tgz | grep '/scripts/.')" = "$(jq -r .id src/appmeta/manifest.json)/scripts/main.js"

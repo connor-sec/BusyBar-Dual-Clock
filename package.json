@@ -1,13 +1,13 @@
 {
   "name": "dual-clock",
   "private": true,
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Local time and UTC with dates on the BUSY Bar front display.",
   "author": "connor-sec",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "busy-cli build",
+    "build": "busy-cli build --bundle",
     "test": "node --test",
     "app:install": "busy-cli app install",
     "app:uninstall": "busy-cli app uninstall",

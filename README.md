@@ -76,7 +76,7 @@ npm run app:run       # starts it
 ## Release
 
 1. Raise `version` in `src/appmeta/manifest.json` and commit it.
-2. Push a tag with the same version, for example `1.2.2`.
+2. Push a tag with the same version, for example `1.2.3`.
 
 GitHub Actions builds the app and attaches the `.tgz` to a new release.
 
