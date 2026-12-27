@@ -30,6 +30,7 @@ A JavaScript app for [BUSY Bar](https://busy.bar) that shows your local time and
 - In 12-hour time, `A` stands for AM and `P` for PM.
 - The date gives way when space is short: it loses its space in 12-hour time or with a four-letter zone name (`DEC25`), and shows only the day with both.
 - Zone names longer than four letters are cut to four.
+- Tested on a BUSY Bar set to Eastern time (EST). Other time zones are covered by the automated tests.
 
 ## Install
 
@@ -48,6 +49,7 @@ Requires Node 24 (see `.nvmrc`).
 
 ```sh
 npm ci
+npm test              # checks the times, dates, zones and layout
 npm run build         # builds dist/io.github.connor-sec.dualclock.tgz
 npm run app:install   # installs it on the BUSY Bar connected over USB
 npm run app:run       # starts it
@@ -57,12 +59,15 @@ npm run app:run       # starts it
 
 ```
 ├── src/
-│   ├── main.js               the app
+│   ├── main.js               the app: buttons, settings and drawing
+│   ├── clock.js              times, dates, zones and layout
 │   └── appmeta/
 │       ├── manifest.json     id, name, version, API version
 │       ├── settings.json     the Time format setting
 │       ├── icon_front_8x8.png
 │       └── icon_back_11x11.png
+├── test/
+│   └── clock.test.js
 ├── screenshots/
 ├── package.json
 └── package-lock.json
@@ -71,7 +76,7 @@ npm run app:run       # starts it
 ## Release
 
 1. Raise `version` in `src/appmeta/manifest.json` and commit it.
-2. Push a tag with the same version, for example `1.2.1`.
+2. Push a tag with the same version, for example `1.2.2`.
 
 GitHub Actions builds the app and attaches the `.tgz` to a new release.
 

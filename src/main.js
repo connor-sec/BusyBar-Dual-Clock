@@ -1,95 +1,9 @@
 import { id as APP_ID } from "./appmeta/manifest.json";
+import { H12, H24, LAYOUTS, frame, readZone } from "./clock.js";
 
 const API = "http://localhost/api/";
 
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-
-const WHITE = "#FFFFFFFF";
-const DIM_WHITE = "#FFFFFF99";
-const GREEN = "#AAFF00FF";
-const DIM_GREEN = "#AAFF0099";
-
-const H24 = "24h";
-const H12 = "12h";
 const SAVED_FORMAT = "time_format";
-
-// Where things go on the 72 px display, by time format and by the length of the zone name.
-// The date gives way when there is no room: first its space, then its month.
-const LAYOUTS = {
-  "24h": {
-    short: { zoneLeft: 1, timeRight: 45, dateRight: 72, date: spacedDate }, // EST  20:28:41  DEC 25
-    long: { zoneLeft: 0, timeRight: 48, dateRight: 73, date: tightDate } // AKST 20:28:41 DEC25
-  },
-  "12h": {
-    short: { zoneLeft: 1, timeRight: 48, dateRight: 73, date: tightDate }, // EST  8:28:41P DEC25
-    long: { zoneLeft: 0, timeRight: 53, dateRight: 72, date: dayOnly } // AKST 8:28:41P  25
-  }
-};
-
-// The few longer names, such as AZOST, are cut to fit.
-const ZONE_LETTERS = 4;
-
-function pad(n) {
-  return n < 10 ? "0" + n : String(n);
-}
-
-// Both lines read their Date with the UTC accessors: local time is passed in already shifted by its offset.
-function formatTime(d, format) {
-  const hours = d.getUTCHours();
-  const rest = ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds());
-
-  if (format === H12) {
-    return String(hours % 12 || 12) + rest + (hours < 12 ? "A" : "P");
-  }
-
-  return pad(hours) + rest;
-}
-
-function spacedDate(d) {
-  return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
-}
-
-function tightDate(d) {
-  return MONTHS[d.getUTCMonth()] + d.getUTCDate();
-}
-
-function dayOnly(d) {
-  return String(d.getUTCDate());
-}
-
-// "-05:00" → -300
-function parseOffset(offset) {
-  const match = /^([+-])(\d\d):(\d\d)$/.exec(offset);
-
-  if (!match) {
-    return null;
-  }
-
-  const minutes = Number(match[2]) * 60 + Number(match[3]);
-  return match[1] === "-" ? -minutes : minutes;
-}
-
-function text(id, value, x, y, align, font, color) {
-  return { id: id, type: "text", display: "front", text: value, x: x, y: y, align: align, font: font, color: color, timeout: 0 };
-}
-
-function line(id, y, layout, name, date, format, color, dateColor) {
-  return [
-    text(id + "-zone", name, layout.zoneLeft, y, "top_left", "small", color),
-    text(id + "-time", formatTime(date, format), layout.timeRight, y, "top_right", "small", color),
-    text(id + "-date", layout.date(date), layout.dateRight, y, "top_right", "small", dateColor)
-  ];
-}
-
-function frame(now, zone, format) {
-  // The local zone sets the columns for both lines, so that they stay aligned.
-  const layout = zone.name.length > 3 ? LAYOUTS[format].long : LAYOUTS[format].short;
-  const local = new Date(now.getTime() + zone.offset * 60000);
-
-  return line("local", 0, layout, zone.name, local, format, WHITE, DIM_WHITE).concat(
-    line("utc", 7, layout, "UTC", now, format, GREEN, DIM_GREEN)
-  );
-}
 
 // The format last shown, and what the setting was at that time.
 function loadFormat() {
@@ -134,10 +48,10 @@ function main() {
     }
 
     const info = await resp.json();
-    const offset = parseOffset(info.offset);
+    const next = readZone(info);
 
-    if (info.abbr && offset !== null) {
-      zone = { name: info.abbr.slice(0, ZONE_LETTERS), offset: offset };
+    if (next) {
+      zone = next;
     } else {
       console.log("time zone not understood", JSON.stringify(info));
     }

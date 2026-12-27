@@ -2,7 +2,7 @@
   "format_version": 1,
   "id": "io.github.connor-sec.dualclock",
   "name": "Dual Clock",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "api_version": "27.0.0",
   "description": "Local time and UTC with dates on the front display.",
   "author": "connor-sec",
